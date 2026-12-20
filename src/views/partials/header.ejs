@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> | The Olive Table</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<header class="topbar"><a class="brand" href="/">THE OLIVE TABLE<span>RESTAURANT &amp; KITCHEN</span></a>
+<nav><a href="/">Home</a><% if (currentUser) { %><a href="/dashboard">My bookings</a><a href="/bookings/new">Book a table</a>
+<form class="inline" action="/auth/logout" method="post"><button class="link-button">Logout</button></form>
+<% } else { %><a href="/auth/login">Login</a><a class="nav-cta" href="/auth/register">Join us</a><% } %></nav></header>
+<main class="container">
+<% if (flash) { %><div class="flash <%= flash.type %>"><%= flash.message %></div><% } %>

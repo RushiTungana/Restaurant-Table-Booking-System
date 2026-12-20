@@ -1,0 +1,5 @@
+<%- include('partials/header', { title }) %><section class="form-card"><p class="eyebrow">WELCOME IN</p><h1>Create your account</h1>
+<% if (error) { %><div class="flash error"><%= error %></div><% } %>
+<form method="post" action="/auth/register"><label>Full name<input name="name" required minlength="2" maxlength="80"></label>
+<label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" minlength="8" required></label>
+<button class="button full">Create account</button></form><p class="muted">Already registered? <a href="/auth/login">Log in</a></p></section><%- include('partials/footer') %>
