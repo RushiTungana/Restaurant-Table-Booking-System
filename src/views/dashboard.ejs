@@ -1,5 +1,0 @@
-<%- include('partials/header', { title }) %><section class="page-heading"><p class="eyebrow">YOUR TABLES</p><h1>My reservations</h1><a class="button" href="/bookings/new">New reservation</a></section>
-<% if (!bookings.length) { %><div class="empty"><h2>No reservations yet</h2><p>Your next favourite meal is one booking away.</p></div><% } %>
-<div class="booking-list"><% bookings.forEach(b => { %><article class="booking"><div><p class="eyebrow"><%= b.status %></p><h2><%= b.date %> · <%= b.time %></h2><p><%= b.guests %> guest(s) · One-hour seating</p></div>
-<% if (b.status === 'CONFIRMED') { %><form method="post" action="/bookings/<%= b._id %>/cancel" onsubmit="return confirm('Cancel this reservation?')"><button class="cancel">Cancel</button></form><% } %></article><% }) %></div>
-<%- include('partials/footer') %>
