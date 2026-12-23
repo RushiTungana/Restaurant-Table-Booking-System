@@ -1,0 +1,10 @@
+<%- include('partials/header') %>
+<section class="auth-layout account-layout">
+ <div class="auth-art"><img src="/images/foodspot-hero.png" alt="FoodSpot dining room" loading="eager"><div class="auth-art-copy"><p class="eyebrow">WELCOME TO FOODSPOT</p><h1>Your table<br><em>is waiting.</em></h1><p>Discover great food, save your favourite places and manage every reservation in one place.</p></div></div>
+ <div class="form-panel account-panel">
+  <div class="account-tabs"><button type="button" class="account-tab active" data-account-tab="login">Log in</button><button type="button" class="account-tab" data-account-tab="register">Create account</button></div>
+  <form id="account-login" method="post" action="/auth/login"><h2>Welcome back</h2><label>Email address<input type="email" name="email" required autocomplete="email"></label><label>Password<input type="password" name="password" required autocomplete="current-password"></label><button class="button dark full">Log in</button></form>
+  <form id="account-register" method="post" action="/auth/register" hidden><h2>Create your account</h2><label>Full name<input name="name" required maxlength="80" autocomplete="name"></label><label>Email address<input type="email" name="email" required autocomplete="email"></label><label>Password<input type="password" name="password" minlength="10" required autocomplete="new-password"><small>At least 10 characters, including a letter and a number.</small></label><button class="button dark full">Create account</button></form>
+ </div>
+</section><script>document.querySelectorAll('[data-account-tab]').forEach(button=>button.addEventListener('click',()=>{const mode=button.dataset.accountTab;document.querySelectorAll('[data-account-tab]').forEach(x=>x.classList.toggle('active',x===button));document.getElementById('account-login').hidden=mode!=='login';document.getElementById('account-register').hidden=mode!=='register';}));if(location.search.includes('register=1'))document.querySelector('[data-account-tab="register"]').click();</script>
+<%- include('partials/footer') %>
