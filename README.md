@@ -2,6 +2,9 @@
 
 FoodSpot is a Node.js, Express, EJS and MongoDB web application for restaurant discovery, menu browsing, cart-based food orders, table reservations, customer accounts and administrator operations.
 
+
+Live Preview -Link Here:  https://restaurant-table-booking-system-9eak.onrender.com
+
 ## Included features
 
 - Customer registration and login with bcrypt password hashing, duplicate-email handling and role-based redirects.
